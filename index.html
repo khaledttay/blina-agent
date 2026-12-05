@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d33">
+<title>BLINA AGENT | مساعدك الذكي</title>
+<style>
+:root{--bg:#f3f6fb;--ink:#17263d;--muted:#718096;--navy:#101d33;--navy2:#172b49;--blue:#2674d9;--cyan:#53c8e8;--line:#e5ebf3;--card:#fff;--green:#15966a;--shadow:0 16px 45px rgba(22,43,73,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:260px 1fr;max-width:1500px;margin:auto;background:#f7f9fc}
+.sidebar{background:var(--navy);color:#fff;padding:24px 18px;display:flex;flex-direction:column;gap:25px}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#2e85d9,#51c8e8);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 22px #07162c}
+.brand strong{font-size:17px;letter-spacing:.5px}.brand small{display:block;color:#9eb2ca;font-size:11px;margin-top:4px}
+.new-chat{border:1px solid #36506e;background:#1b304d;color:#fff;border-radius:12px;padding:12px;text-align:center}
+.side-label{font-size:11px;color:#8fa5c0;margin:2px 8px 8px}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#d6e1ee;text-align:right;padding:11px 12px;border-radius:10px;display:flex;align-items:center;gap:10px}.nav button.active,.nav button:hover{background:#203957;color:white}
+.side-note{margin-top:auto;border:1px solid #2b4362;background:#172b45;border-radius:14px;padding:13px;color:#b8c9dc;font-size:12px;line-height:1.8}
+.main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
+.topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#fff}
+.location{display:flex;align-items:center;gap:8px;color:#52647b;font-size:13px}.status{display:flex;align-items:center;gap:7px;background:#eaf8f2;color:#147b58;padding:7px 11px;border-radius:30px;font-size:11px}.dot{width:7px;height:7px;background:#16a36e;border-radius:50%}
+.content{width:min(920px,100%);margin:0 auto;padding:38px 28px 24px;display:flex;flex-direction:column;flex:1}
+.hero{text-align:center;margin:15px 0 28px}.orb{width:76px;height:76px;margin:0 auto 17px;border-radius:25px;background:linear-gradient(145deg,#102746,#2679c7);display:grid;place-items:center;color:#fff;font-size:34px;box-shadow:0 14px 30px #173d682c;position:relative}.orb:after{content:"";position:absolute;inset:-5px;border:1px solid #60bce855;border-radius:29px}
+h1{font-size:30px;margin:0 0 9px;letter-spacing:-.5px}.hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+.searchbox{background:#fff;border:1px solid #dfe7f1;border-radius:19px;padding:15px 16px 12px;box-shadow:var(--shadow);margin:0 auto;width:min(760px,100%)}
+.searchbox textarea{width:100%;border:0;outline:0;resize:none;min-height:55px;color:var(--ink);font-size:15px;line-height:1.8;background:transparent}.searchbox textarea::placeholder{color:#9aa8b8}
+.search-actions{display:flex;align-items:center;gap:8px}.hint{font-size:11px;color:#94a1b2;margin-left:auto}.icon-btn{width:38px;height:38px;border:1px solid var(--line);background:#fff;border-radius:12px;color:#5d7087;font-size:17px}.icon-btn:hover{background:#f0f6ff;color:var(--blue)}.send{border:0;background:var(--navy2);color:white;border-radius:12px;padding:0 17px;height:39px;font-size:13px}.send:hover{background:#24558a}
+.suggestions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(760px,100%);margin:17px auto 0}.suggestion{border:1px solid var(--line);background:#fff;border-radius:13px;padding:13px 11px;text-align:right;color:#34465e;min-height:78px;transition:.2s}.suggestion:hover{border-color:#a8c8ed;transform:translateY(-2px);box-shadow:0 8px 18px #244b7510}.suggestion b{display:block;font-size:12px;margin:7px 0 3px}.suggestion small{font-size:10px;color:#8b99aa}.sicon{font-size:18px}
+.features{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:25px 0;color:#8492a5;font-size:11px}.features span{display:flex;align-items:center;gap:6px}
+.chat{width:min(760px,100%);margin:10px auto 0;display:none;flex-direction:column;gap:15px}.message{display:flex;gap:10px;align-items:flex-start}.avatar{flex:0 0 32px;height:32px;border-radius:11px;background:#e5f2ff;color:#216ab2;display:grid;place-items:center}.bubble{background:white;border:1px solid var(--line);border-radius:4px 15px 15px 15px;padding:13px 15px;max-width:calc(100% - 45px);font-size:13px;line-height:1.9;box-shadow:0 5px 15px #233c5b08}.message.user{flex-direction:row-reverse}.message.user .avatar{background:#e9eef5;color:#53647b}.message.user .bubble{background:#eaf3ff;border-color:#d6e7fb;border-radius:15px 4px 15px 15px}.bubble .muted{color:#7e8da0;font-size:11px}.result-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.result-tools button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 10px;font-size:11px;color:#36516e}
+.footer{padding:15px 25px;text-align:center;color:#9aa6b5;font-size:10px}
+.toast{position:fixed;bottom:20px;left:20px;background:#172b45;color:#fff;padding:12px 16px;border-radius:12px;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{display:none}.topbar{padding:0 17px;height:60px}.content{padding:25px 17px}.hero{margin:18px 0 23px}h1{font-size:25px}.suggestions{grid-template-columns:repeat(2,1fr)}.hint{display:none}}
+@media(max-width:420px){.suggestion{padding:10px;min-height:72px}.features{gap:10px}.location{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">✦</div><div><strong>BLINA AGENT</strong><small>مساعدك الذكي المحلي</small></div></div>
+    <button class="new-chat" id="newChat">＋ محادثة جديدة</button>
+    <div><div class="side-label">مساحة العمل</div><nav class="nav">
+      <button class="active">✧　المساعد الذكي</button>
+      <button data-demo="ابحث عن دكتور أو خدمة طبية في البلينا">⚕　الأطباء والخدمات الطبية</button>
+      <button data-demo="ابحث عن أماكن وخدمات في البلينا">⌖　الأماكن والخدمات</button>
+      <button data-demo="ابحث عن مواعيد عمل مكان في البلينا">◷　مواعيد العمل</button>
+    </nav></div>
+    <div class="side-note">✦ <b>مصمم للبلينا أولاً</b><br>يبدأ البحث داخل مركز البلينا، ثم يوسّع إلى سوهاج عند الحاجة.</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="location">⌖ <span>نطاق البحث: <b>البلينا ← سوهاج</b></span></div>
+      <div class="status"><i class="dot"></i> جاهز للمساعدة</div>
+    </header>
+    <section class="content">
+      <div class="hero" id="hero">
+        <div class="orb">✦</div>
+        <h1>أهلاً بيك في <span style="color:#2879c8">BLINA AGENT</span></h1>
+        <p>قولّي محتاج إيه، وأنا أبحث لك وأرتّب النتائج.<br>اكتب أو اتكلم.. والباقي عليّا.</p>
+      </div>
+      <div class="searchbox">
+        <textarea id="prompt" placeholder="مثلاً: هاتلي رقم دكتور عظام في البلينا..." rows="2"></textarea>
+        <div class="search-actions">
+          <button class="icon-btn" id="mic" title="تحدث صوتيًا">🎙</button>
+          <span class="hint" id="voiceHint">اضغط الميكروفون واتكلم</span>
+          <button class="icon-btn" id="speak" title="تشغيل أو إيقاف الصوت">🔊</button>
+          <button class="send" id="send">ابحث الآن　➜</button>
+        </div>
+      </div>
+      <div class="suggestions" id="suggestions">
+        <button class="suggestion" data-q="هاتلي دكتور عظام في البلينا"><span class="sicon">⚕</span><b>دكتور متخصص</b><small>ابحث عن طبيب ورقم التواصل</small></button>
+        <button class="suggestion" data-q="عايز صيدلية فاتحة دلوقتي في البلينا"><span class="sicon">✚</span><b>صيدلية مفتوحة</b><small>تحقق من المواعيد</small></button>
+        <button class="suggestion" data-q="دورلي على معمل تحاليل في البلينا"><span class="sicon">⌖</span><b>مكان قريب</b><small>عنوان وطرق الوصول</small></button>
+        <button class="suggestion" data-q="قارنلي بين أماكن الخدمة المتاحة في البلينا"><span class="sicon">▤</span><b>قارن النتائج</b><small>رتّب الخيارات المناسبة</small></button>
+      </div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="features" id="features"><span>⌕ بحث مباشر</span><span>♧ صوت وكتابة</span><span>⌖ البلينا أولاً</span><span>↗ مصادر وروابط</span></div>
+    </section>
+    <footer class="footer">BLINA AGENT · نموذج أولي للتجربة · ليس جهة حكومية</footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const promptBox=$('prompt'), chat=$('chat');
+let voiceOn=true, recognition=null;
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
+function addMessage(text,who='assistant',extra=''){
+ const row=document.createElement('div');row.className='message '+(who==='user'?'user':'');
+ const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=who==='user'?'أنت':'✦';
+ const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;
+ if(extra){const p=document.createElement('div');p.className='muted';p.style.marginTop='8px';p.textContent=extra;bubble.appendChild(p)}
+ row.append(avatar,bubble);chat.appendChild(row);chat.style.display='flex';$('hero').style.display='none';$('suggestions').style.display='none';$('features').style.display='none';
+ return bubble;
+}
+function answerFor(q){
+ const s=q.toLowerCase();
+ if(s.includes('دكتور')||s.includes('طبيب')||s.includes('دكتوره')) return 'فهمت إنك بتدور على طبيب. في النسخة التجريبية دي البحث المباشر عن الأسماء وأرقام الهواتف لسه مش مربوط. عند ربط خدمة البحث، هعرض لك النتائج المتاحة مع مصدر كل رقم وزر اتصال مباشر.';
+ if(s.includes('صيدلية')||s.includes('فاتح')||s.includes('مواعيد')) return 'هتحقق من مواعيد المكان ومصدرها قبل ما أقول لك إنه مفتوح. في النموذج الحالي خدمة البحث الحي غير مفعّلة، لذلك مش هأكد لك مواعيد غير متحقق منها.';
+ if(s.includes('معمل')||s.includes('مكان')||s.includes('قريب')) return 'هبدأ بالأماكن داخل مركز البلينا، ولو النتائج مش كافية هوسّع البحث لسوهاج. النسخة الحالية تعرض تجربة الواجهة فقط، ولسه محتاجة ربط محرك البحث وبيانات الأماكن.';
+ return 'وصلني طلبك. المساعد النهائي هيحلل المهمة، ويبحث في البلينا أولاً ثم سوهاج عند الحاجة، ويقارن النتائج ويعرض المصادر. البحث الحي غير مفعّل في النموذج التجريبي الحالي.';
+}
+function submit(q){
+ q=(q||promptBox.value).trim();if(!q)return;
+ addMessage(q,'user');promptBox.value='';
+ const b=addMessage('جاري فهم طلبك وتجهيز خطوات البحث...','assistant');
+ setTimeout(()=>{b.textContent=answerFor(q);const tools=document.createElement('div');tools.className='result-tools';
+ const copy=document.createElement('button');copy.textContent='نسخ الطلب';copy.onclick=()=>{navigator.clipboard?.writeText(q);toast('تم نسخ الطلب')};
+ const search=document.createElement('button');search.textContent='تجربة طلب آخر';search.onclick=()=>{promptBox.focus();toast('اكتب طلبك التالي')};
+ tools.append(copy,search);b.appendChild(tools);if(voiceOn)speakText(b.firstChild.textContent)},650);
+}
+function speakText(t){if(!('speechSynthesis'in window)){toast('تشغيل الصوت غير مدعوم في المتصفح');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-EG';u.rate=1; speechSynthesis.speak(u)}
+$('send').onclick=()=>submit();
+promptBox.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submit()}});
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{promptBox.value=b.dataset.q;submit()});
+document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>{promptBox.value=b.dataset.demo;submit()});
+$('newChat').onclick=()=>{chat.innerHTML='';chat.style.display='none';$('hero').style.display='block';$('suggestions').style.display='grid';$('features').style.display='flex';promptBox.value='';speechSynthesis?.cancel()};
+$('speak').onclick=()=>{voiceOn=!voiceOn;$('speak').textContent=voiceOn?'🔊':'🔇';toast(voiceOn?'الرد الصوتي مفعّل':'الرد الصوتي متوقف')};
+$('mic').onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast('التعرف على الصوت غير مدعوم هنا. جرّب Chrome');return}
+ if(recognition){recognition.stop();recognition=null;return}
+ recognition=new SR();recognition.lang='ar-EG';recognition.interimResults=false;recognition.maxAlternatives=1;
+ $('voiceHint').textContent='بسمعك دلوقتي...';
+ recognition.onresult=e=>{promptBox.value=e.results[0][0].transcript;$('voiceHint').textContent='تم التقاط كلامك';submit()};
+ recognition.onerror=()=>{$('voiceHint').textContent='تعذر التقاط الصوت';toast('راجع إذن الميكروفون')};
+ recognition.onend=()=>{recognition=null;if($('voiceHint').textContent==='بسمعك دلوقتي...')$('voiceHint').textContent='اضغط الميكروفون واتكلم'};
+ recognition.start();
+};
+</script>
+</body>
+</html>
